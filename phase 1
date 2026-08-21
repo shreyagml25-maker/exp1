@@ -1,0 +1,24 @@
+# Inventory Stock Analysis System
+
+products = ["Laptop", "Mouse", "Keyboard", "Monitor"]
+stock = [10, 25, 15, 12]
+minimum = [5, 10, 5, 5]
+
+print("===== INVENTORY STOCK ANALYSIS =====")
+
+for i in range(len(products)):
+    print("\nProduct:", products[i])
+    print("Available:", stock[i])
+
+    sold = int(input("Quantity sold: "))
+    stock[i] -= sold
+
+    if stock[i] <= minimum[i]:
+        print("RESTOCKING REQUIRED!")
+    else:
+        print("Stock is Sufficient.")
+
+print("\n===== FINAL STOCK SUMMARY =====")
+
+for i in range(len(products)):
+    print(products[i], ":", stock[i], "units")
